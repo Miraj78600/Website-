@@ -4,7 +4,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: './',
+  base: '/Website-/',
   plugins: [
     react(),
     nodePolyfills({
@@ -14,6 +14,6 @@ export default defineConfig({
         global: true,
         process: true,
       },
-    }),
+    }) as any,
   ],
 })
