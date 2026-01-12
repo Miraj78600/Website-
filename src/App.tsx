@@ -2,9 +2,13 @@ import { WalletContextProvider } from './components/WalletContextProvider';
 import { Navbar } from './components/Navbar';
 import { PresaleCard } from './components/PresaleCard';
 import { FloatingDex } from './components/FloatingDex';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 function App() {
+  const { scrollYProgress } = useScroll();
+  const yPos = useTransform(scrollYProgress, [0, 1], [100, -50]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+
   const fadeInUp = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
@@ -12,7 +16,7 @@ function App() {
 
   return (
     <WalletContextProvider>
-      <div className="min-h-screen bg-darker text-white selection:bg-primary selection:text-black">
+      <div className="min-h-screen bg-darker text-white selection:bg-primary selection:text-black overflow-x-hidden">
         <Navbar />
         
         <main className="container mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-center gap-12 relative z-10">
@@ -81,8 +85,20 @@ function App() {
 
         <FloatingDex />
 
+        {/* Pepe Animation */}
+        <motion.div 
+          style={{ y: yPos, rotate }}
+          className="fixed bottom-0 left-0 md:left-20 z-0 pointer-events-none opacity-20 md:opacity-100"
+        >
+          <img 
+            src="https://media.tenor.com/PZcI3oW0QxAAAAAi/pepe-frog.gif" 
+            alt="Pepe" 
+            className="w-32 md:w-48"
+          />
+        </motion.div>
+
         {/* Footer */}
-        <footer className="py-8 text-center text-gray-500 text-sm border-t border-white/5 mt-auto">
+        <footer className="py-8 text-center text-gray-500 text-sm border-t border-white/5 mt-auto relative z-10 bg-darker">
           <p>© 2024 MemeCoin Project. To the Moon! 🚀</p>
         </footer>
       </div>
